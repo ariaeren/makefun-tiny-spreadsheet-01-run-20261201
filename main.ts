@@ -63,7 +63,7 @@ f=cp();if(i<T.length)throw 0;return f}
 function cv(c,r){const x=at.get(r*32+c);if(!x)return null;if(!x.p)return x.v;if(x.g)return J;if(x.v==null){const t=x.p();x.v=t==null?0:t}return x.v}
 return cv}
 function fm(v){if(e(v))return v;if(tb(v))return v?'TRUE':'FALSE';if(ts(v))return JSON.stringify(v);if(v==null)return'0';return String(v==0?0:v)}
-for(const id of F.readdirSync(I).sort()){const ls=F.readFileSync(join(I,id,'workbook.txt'),'utf8').split('\n'),cs=[];
+for(const id of F.readdirSync(I).sort()){const p=join(I,id,'workbook.txt');if(!F.existsSync(p))continue;const ls=F.readFileSync(p,'utf8').split('\n'),cs=[];
 for(const ln of ls){if(!ln)continue;const t=ln.indexOf('\t'),m=/^([A-Z])([1-9]\d{0,2})$/.exec(ln.slice(0,t));cs.push({ref:m[0],c:m[1].charCodeAt(0)-64,r:+m[2],s:ln.slice(t+1)})}
 const cv=b(cs),o=[];for(const x of cs)if(x.s[0]=='=')o.push(x.ref+'\t'+fm(cv(x.c,x.r))+'\n');
 F.mkdirSync(join(P,id),{recursive:true});F.writeFileSync(join(P,id,'values.txt'),o.join(''))}
