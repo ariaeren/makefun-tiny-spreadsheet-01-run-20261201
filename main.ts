@@ -7,7 +7,7 @@ const R=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d{0,2}(?::\$?[
 const tk=s=>[...s.matchAll(R)].map(m=>m[1]!=null?{t:'n',v:+m[1]}:m[2]!=null?{t:'s',v:m[2].slice(1,-1)}:m[3]!=null?{t:'r',v:m[3].split('$').join('')}:m[4]!=null?{t:'w',v:m[4]}:{t:'o',v:m[5]});
 const co=s=>({c:s.charCodeAt(0)-64,r:+s.slice(1)});
 const G=v=>tx(v)?0:ts(v)?1:2,
-nt=n=>n===0?'0':String(Number(n.toPrecision(15))),
+nt=n=>''+(+n.toPrecision(15)),
 NR=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/,
 N=v=>{if(tx(v))return v;if(v==null)return 0;if(e(v))return v;if(tb(v))return v?1:0;const m=NR.exec(v);return m==null?V:m[2]=='%'?+m[1]/100:+m[1]},
 S=v=>ts(v)?v:v==null?'':e(v)?v:tb(v)?(v?'TRUE':'FALSE'):nt(v),
@@ -62,8 +62,8 @@ pw=bn(pc,['^']),mu=bn(pw,['*','/']),ad=bn(mu,['+','-']),cc=bn(ad,['&']),cp=bn(cc
 f=cp();if(i<T.length)throw 0;return f}
 function cv(c,r){const x=at.get(r*32+c);if(!x)return null;if(!x.p)return x.v;if(x.g)return J;if(x.v==null){const t=x.p();x.v=t==null?0:t}return x.v}
 return cv}
-function fm(v){if(e(v))return v;if(tb(v))return v?'TRUE':'FALSE';if(ts(v))return JSON.stringify(v);if(v==null)return'0';return String(v==0?0:v)}
-for(const id of F.readdirSync(I).sort()){const p=join(I,id,'workbook.txt');if(!F.existsSync(p))continue;const ls=F.readFileSync(p,'utf8').split('\n'),cs=[];
+function fm(v){if(e(v))return v;if(tb(v))return v?'TRUE':'FALSE';if(ts(v))return JSON.stringify(v);return''+v}
+for(const id of F.readdirSync(I).sort())try{const ls=F.readFileSync(join(I,id,'workbook.txt'),'utf8').split('\n'),cs=[];
 for(const ln of ls){if(!ln)continue;const t=ln.indexOf('\t'),m=/^([A-Z])([1-9]\d{0,2})$/.exec(ln.slice(0,t));cs.push({ref:m[0],c:m[1].charCodeAt(0)-64,r:+m[2],s:ln.slice(t+1)})}
 const cv=b(cs),o=[];for(const x of cs)if(x.s[0]=='=')o.push(x.ref+'\t'+fm(cv(x.c,x.r))+'\n');
-F.mkdirSync(join(P,id),{recursive:true});F.writeFileSync(join(P,id,'values.txt'),o.join(''))}
+F.mkdirSync(join(P,id),{recursive:true});F.writeFileSync(join(P,id,'values.txt'),o.join(''))}catch{}
